@@ -625,6 +625,7 @@ class TestPerModelMapping:
             ({"MODEL": "lmstudio/qwen2.5-7b"}, "lmstudio/qwen2.5-7b", None),
             ({"MODEL": "llamacpp/local-model"}, "llamacpp/local-model", None),
             ({"MODEL": "ollama/llama3.1"}, "ollama/llama3.1", None),
+            ({"MODEL": "openai/gpt-4o"}, "openai/gpt-4o", None),
         ],
     )
     def test_settings_models_from_env(
@@ -773,6 +774,7 @@ class TestPerModelMapping:
         assert Settings.parse_provider_type("gemini/gemini-2.5-flash") == "gemini"
         assert Settings.parse_provider_type("groq/llama-3.3-70b-versatile") == "groq"
         assert Settings.parse_provider_type("cerebras/llama3.1-8b") == "cerebras"
+        assert Settings.parse_provider_type("openai/gpt-4o") == "openai"
 
     def test_parse_model_name(self):
         """parse_model_name extracts model name from model string."""
@@ -800,6 +802,7 @@ class TestPerModelMapping:
             == "llama-3.3-70b-versatile"
         )
         assert Settings.parse_model_name("cerebras/llama3.1-8b") == "llama3.1-8b"
+        assert Settings.parse_model_name("openai/gpt-4o") == "gpt-4o"
 
     def test_configured_chat_model_refs_collects_unique_models_with_sources(
         self, monkeypatch
